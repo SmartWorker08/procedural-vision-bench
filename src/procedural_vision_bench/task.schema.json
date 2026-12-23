@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Procedural Vision Bench · replay manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "synthetic", "tasks"],
+  "properties": {
+    "version": {"const": 1},
+    "synthetic": {"type": "boolean"},
+    "tasks": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/task"}}
+  },
+  "$defs": {
+    "name": {"type": "string", "pattern": "\\S"},
+    "task": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "prompt", "steps", "frames"],
+      "properties": {
+        "id": {"$ref": "#/$defs/name"},
+        "prompt": {"$ref": "#/$defs/name"},
+        "steps": {
+          "type": "array", "minItems": 1, "uniqueItems": true,
+          "items": {"$ref": "#/$defs/name"}
+        },
+        "frames": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/frame"}}
+      }
+    },
+    "frame": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "png", "at_ms", "target"],
+      "properties": {
+        "id": {"$ref": "#/$defs/name"},
+        "png": {"type": "string", "pattern": "\\.png$"},
+        "at_ms": {"type": "integer", "minimum": 0},
+        "recall": {"$ref": "#/$defs/name", "description": "ID of an earlier answerable frame."},
+        "target": {
+          "description": "Null when evidence is insufficient to issue a cue.",
+          "oneOf": [{"type": "null"}, {"$ref": "#/$defs/target"}]
+        }
+      }
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["step", "span_ms", "box"],
+      "properties": {
+        "step": {"$ref": "#/$defs/name"},
+        "span_ms": {
+          "description": "Observed action interval [start, end) in task time.",
+          "type": "array", "minItems": 2, "maxItems": 2,
+          "items": {"type": "integer", "minimum": 0}
+        },
+        "box": {
+          "description": "Normalized xyxy from the top left.",
+          "type": "array", "minItems": 4, "maxItems": 4,
+          "items": {"type": "number", "minimum": 0, "maximum": 1}
+        }
+      }
+    }
+  }
+}

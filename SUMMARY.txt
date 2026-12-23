@@ -1,0 +1,35 @@
+Procedural Vision Bench | Moto Vision Lab
+Maintainer: Adam Steckel <adam@motovisionlab.com>
+Website: https://motovisionlab.com
+Repository name: procedural-vision-bench
+
+This Apache-2.0 Python project compares two model adapters on identical
+ordered PNG frames and prompts. It includes a packaged JSON Schema, replay
+validation, per-frame JSON reports and six evaluation measures: step accuracy,
+temporal localization, spatial grounding, uncertainty, latency and recall.
+The CLI runs offline with local mock adapters. The example car and motorcycle
+schematics and labels are synthetic. The separate oil-cap marker exercise
+replays the lab's analytical motion simulation. Neither is a real model or
+headset evaluation.
+
+README.md describes the research program, architecture, roadmap and citation.
+docs/protocol.md defines scoring and timing; docs/adapters.md explains how to
+integrate a model. Contribution guidelines, a code of conduct, pytest tests
+and a GitHub Actions workflow are included.
+
+Local verification on Windows, Python 3.14.8:
+  python -m pytest -q                    32 passed
+  ruff check .                           passed
+  ruff format --check .                  passed
+  Wheel build and packaged adapter demo  passed
+  Paired synthetic CLI and marker replay passed
+
+GitHub Actions is configured but has not been run remotely.
+
+Reproduce from an activated Python 3.10+ virtual environment:
+  python -m pip install -e ".[dev]"
+  pvbench eval examples/synthetic/tasks.json
+  pvbench marker --delay-ms 240
+  python -m pytest -q
+
+Git: local main branch, no remote configured, no push performed.

@@ -1,0 +1,152 @@
+{
+  "version": 1,
+  "synthetic": true,
+  "tasks": [
+    {
+      "id": "car",
+      "prompt": "Identify the active car cue, or abstain if none is visible.",
+      "steps": [
+        "filler_cap",
+        "turn_cue",
+        "dipstick"
+      ],
+      "frames": [
+        {
+          "id": "f0",
+          "png": "frames/car-0.png",
+          "at_ms": 500,
+          "target": {
+            "step": "filler_cap",
+            "span_ms": [
+              100,
+              500
+            ],
+            "box": [
+              0.06666666666666667,
+              0.25,
+              0.26666666666666666,
+              0.75
+            ]
+          }
+        },
+        {
+          "id": "f1",
+          "png": "frames/car-1.png",
+          "at_ms": 1000,
+          "target": {
+            "step": "turn_cue",
+            "span_ms": [
+              600,
+              1000
+            ],
+            "box": [
+              0.06666666666666667,
+              0.25,
+              0.26666666666666666,
+              0.75
+            ]
+          },
+          "recall": "f0"
+        },
+        {
+          "id": "f2",
+          "png": "frames/car-2.png",
+          "at_ms": 1500,
+          "target": null
+        },
+        {
+          "id": "f3",
+          "png": "frames/car-3.png",
+          "at_ms": 2000,
+          "target": {
+            "step": "dipstick",
+            "span_ms": [
+              1600,
+              2000
+            ],
+            "box": [
+              0.7333333333333333,
+              0.25,
+              0.9333333333333333,
+              0.75
+            ]
+          },
+          "recall": "f1"
+        }
+      ]
+    },
+    {
+      "id": "motorcycle",
+      "prompt": "Identify the active motorcycle cue, or abstain if none is visible.",
+      "steps": [
+        "axle_nut",
+        "adjuster",
+        "sprocket_bolt"
+      ],
+      "frames": [
+        {
+          "id": "f0",
+          "png": "frames/motorcycle-0.png",
+          "at_ms": 500,
+          "target": {
+            "step": "axle_nut",
+            "span_ms": [
+              100,
+              500
+            ],
+            "box": [
+              0.06666666666666667,
+              0.25,
+              0.26666666666666666,
+              0.75
+            ]
+          }
+        },
+        {
+          "id": "f1",
+          "png": "frames/motorcycle-1.png",
+          "at_ms": 1000,
+          "target": null
+        },
+        {
+          "id": "f2",
+          "png": "frames/motorcycle-2.png",
+          "at_ms": 1500,
+          "target": {
+            "step": "adjuster",
+            "span_ms": [
+              1100,
+              1500
+            ],
+            "box": [
+              0.4,
+              0.25,
+              0.6,
+              0.75
+            ]
+          },
+          "recall": "f0"
+        },
+        {
+          "id": "f3",
+          "png": "frames/motorcycle-3.png",
+          "at_ms": 2000,
+          "target": {
+            "step": "sprocket_bolt",
+            "span_ms": [
+              1600,
+              2000
+            ],
+            "box": [
+              0.7333333333333333,
+              0.25,
+              0.9333333333333333,
+              0.75
+            ]
+          },
+          "recall": "f2"
+        }
+      ]
+    }
+  ]
+}

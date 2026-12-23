@@ -1,0 +1,20 @@
+# Local session files
+/PROMPT.txt
+/codex-log.txt
+
+.venv/
+.env
+.env.*
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+reports/
+.idea/
+.vscode/
+.DS_Store
